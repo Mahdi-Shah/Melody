@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Melody — فاز ۱ فرانت‌اند ماک
 
-## Getting Started
+سرویس استریم موسیقی شبیه اسپاتیفای برای درس برنامه‌سازی وب (دانشگاه صنعتی شریف).
 
-First, run the development server:
+## تکنولوژی‌ها
+
+- Next.js 15 (App Router) + TypeScript
+- Tailwind CSS
+- Zustand + Local Storage
+- React Hook Form + Zod
+- Vitest + React Testing Library
+- Recharts (داشبورد مدیر)
+
+## اجرا
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+مرورگر: [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## اسکریپت‌ها
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| دستور | توضیح |
+|--------|--------|
+| `npm run dev` | سرور توسعه |
+| `npm run build` | بیلد تولید |
+| `npm run start` | اجرای بیلد |
+| `npm test` | اجرای تست‌ها |
+| `npm run lint` | لینتر |
 
-## Learn More
+## حساب‌های دمو
 
-To learn more about Next.js, take a look at the following resources:
+رمز همه: `demo1234`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| ایمیل | نقش |
+|--------|------|
+| sara@demo.com | شنونده پایه |
+| ali@demo.com | شنونده نقره‌ای |
+| nima@demo.com | شنونده طلایی |
+| ava@demo.com | هنرمند تأییدشده |
+| kaveh@demo.com | هنرمند در انتظار تأیید |
+| support@demo.com | پشتیبان |
+| admin@demo.com | مدیر سامانه |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ساختار
 
-## Deploy on Vercel
+- `src/app/(auth)` — ورود / ثبت‌نام / فراموشی رمز
+- `src/app/(main)` — خانه، پروفایل، پلی‌لیست، پخش، پنل هنرمند
+- `src/app/(admin)` — تیکت، تأیید هنرمند، حسابرسی، قیمت اشتراک
+- `src/stores` — Zustand (داده ماک + پخش‌کننده)
+- `src/lib/api` — لایه نازک برای جایگزینی با Django در فاز ۲
+- `src/tests` — حداقل ۱۰ تست
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## نکته Local Storage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+داده در کلید `melody-app-v1` ذخیره می‌شود. برای ریست، Local Storage مرورگر را پاک کنید یا از کنسول:
+
+```js
+localStorage.removeItem("melody-app-v1")
+```
